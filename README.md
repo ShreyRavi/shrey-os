@@ -1,27 +1,31 @@
 # shrey-os
 
+## How Is This Different From gstack?
+
+shrey-os is an opinionated fork of the amazing [garrytan/gstack](https://github.com/garrytan/gstack). All gstack skills work unchanged. shrey-os keeps the core high level workflow, but changes the following small tweaks:
+
+| Difference | gstack | shrey-os |
+|------------|--------|----------|
+| Artifact storage | `~/.gstack/projects/` (laptop-local) | `.gstack/` in your repo (travels with project) |
+| Skill domains | Software only (git, PRs, code review) | Software + non-software (GTM, marketing, 1:1s) |
+| Skill creation | Manual SKILL.md authoring | `/skill-wizard` guided end-to-end + `bin/new-skill` scaffold |
+
+This was on my local machine, but sharing for other builders (including friends building outside of code/software).
+
+Try the other new skills out, or use the `/skill-wizard` to make your own personalized ones!
+
+## One-Sentence Description
+
 gstack with domain-agnostic skills. `/gtm-plan`, `/marketing-review`, `/1on1`, `/decision-framework` — the same structured phased workflow as `/office-hours`, for non-software work.
 
 Design docs save to `.gstack/` inside your repo. They travel with the project, live in git.
 
 > **⚠️ Public repo warning:** `.gstack/` is committed by default. If your repo is public, your design docs (positioning strategy, premise challenges, alternatives analysis) will be visible. Add `.gstack/` to `.gitignore` for public repos, or use a private repo.
 
-## How this is different from gstack
-
-shrey-os is an opinionated fork of [garrytan/gstack](https://github.com/garrytan/gstack). All gstack skills work unchanged. shrey-os adds:
-
-| Difference | gstack | shrey-os |
-|------------|--------|----------|
-| Artifact storage | `~/.gstack/projects/` (laptop-local) | `.gstack/` in your repo (travels with project) |
-| Skill domains | Software only (git, PRs, code review) | Software + non-software (GTM, marketing, 1:1s) |
-| Analytics | Usage written to `skill-usage.jsonl` | Zero analytics; nothing written outside your machine |
-| Skill creation | Manual SKILL.md authoring | `/skill-wizard` guided end-to-end + `bin/new-skill` scaffold |
-| Resource suggestions | Curated links after skills | None — questions → decisions → artifact only |
-
 ## Prerequisites
 
 - [Claude Code](https://code.claude.com) installed
-- [gstack](https://github.com/garrytan/gstack) installed (`./setup` run)
+- [gstack](https://github.com/garrytan/gstack) installed (`./setup` run) 
 
 ## Install (with gstack already installed — ~2 min)
 
