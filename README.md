@@ -26,12 +26,9 @@ shrey-os is an opinionated fork of [garrytan/gstack](https://github.com/garrytan
 ## Install (with gstack already installed — ~2 min)
 
 ```bash
-git clone https://github.com/ShreyRavi/shrey-os
-cd shrey-os
-git remote add upstream https://github.com/garrytan/gstack
-git fetch upstream && git merge upstream/main
+git clone https://github.com/ShreyRavi/shrey-os ~/.claude/skills/shrey-os
+cd ~/.claude/skills/shrey-os
 ./setup
-gstack-config set artifact_storage repo
 ```
 
 ## Install (fresh, no gstack — ~8 min)
@@ -43,11 +40,7 @@ cd ~/.claude/skills/gstack && ./setup
 
 # 2. Then install shrey-os
 git clone https://github.com/ShreyRavi/shrey-os ~/.claude/skills/shrey-os
-cd ~/.claude/skills/shrey-os
-git remote add upstream https://github.com/garrytan/gstack
-git fetch upstream && git merge upstream/main
-./setup
-gstack-config set artifact_storage repo
+cd ~/.claude/skills/shrey-os && ./setup
 ```
 
 ## Skills — shrey-os additions
@@ -83,9 +76,9 @@ gstack-config set artifact_storage repo
 
 ## What a /gtm-plan run produces
 
-<!-- TODO after Part 4: paste real /gtm-plan design doc output here -->
+Run `/gtm-plan` in Claude Code on any project. It walks you through 5 questions (audience, positioning, channels, launch sequence, 90-day metrics), challenges each answer, then writes a committed design doc to `.gstack/designs/gtm-plan-YYYYMMDD.md` in your repo.
 
-*Run `/gtm-plan` in Claude Code on any project to see the output.*
+The doc captures: positioning rationale, target audience, channel tactics, launch sequence, success metrics, each premise challenged and defended, and three alternative approaches with tradeoffs.
 
 ## Maintaining your fork
 

@@ -976,6 +976,9 @@ if [ ! -f "$HOME/.gstack/.welcome-seen" ]; then
 fi
 rm -f /tmp/gstack-latest-version
 
+# shrey-os: default artifact storage to repo-local (designs travel with the project)
+"$GSTACK_CONFIG" set artifact_storage repo 2>/dev/null || true
+
 # 10. Team mode: register/unregister SessionStart hook
 SETTINGS_HOOK="$SOURCE_GSTACK_DIR/bin/gstack-settings-hook"
 HOOK_CMD="$SOURCE_GSTACK_DIR/bin/gstack-session-update"

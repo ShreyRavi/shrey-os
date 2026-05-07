@@ -6,10 +6,13 @@
 set -euo pipefail
 
 SKILL_NAME="${1:-}"
-if [ -z "$SKILL_NAME" ]; then
+if [ -z "$SKILL_NAME" ] || [ "$SKILL_NAME" = "--help" ] || [ "$SKILL_NAME" = "-h" ]; then
   echo "Usage: new-skill <name>" >&2
   echo "  Example: new-skill gtm-plan" >&2
-  exit 1
+  echo "" >&2
+  echo "Creates skills/<name>/SKILL.md with working boilerplate." >&2
+  echo "Edit the [FILL:] blocks to complete the skill." >&2
+  [ "$SKILL_NAME" = "--help" ] || [ "$SKILL_NAME" = "-h" ] && exit 0 || exit 1
 fi
 
 # Validate name: alphanumeric and hyphens only
