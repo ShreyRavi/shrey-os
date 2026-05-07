@@ -5,7 +5,9 @@ browse/dist/
 design/dist/
 make-pdf/dist/
 bin/gstack-global-discover
-.gstack/
+# shrey-os: .gstack/ is intentionally tracked when artifact_storage=repo
+# Uncomment to stop tracking design artifacts in git:
+# .gstack/
 .claude/skills/
 .claude/scheduled_tasks.lock
 .claude/*.lock

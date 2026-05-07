@@ -118,9 +118,7 @@ Phase 4 until the user has responded to each challenge.
 Run `bin/new-skill` to create the SKILL.md skeleton:
 
 ```bash
-REPO_ROOT=$(git rev-parse --show-toplevel 2>/dev/null || pwd)
-cd "$REPO_ROOT"
-./bin/new-skill <name-from-Phase-1>
+~/.claude/skills/gstack/bin/new-skill <name-from-Phase-1>
 ```
 
 Fill every `[FILL:]` block using Phase 1-3 answers:
