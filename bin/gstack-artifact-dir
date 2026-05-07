@@ -1,0 +1,32 @@
+#!/usr/bin/env bash
+# gstack-artifact-dir — return the base artifact directory for the current invocation.
+#
+# Priority: $GSTACK_ARTIFACT_DIR env > artifact_storage config > global default
+# Falls back to global with stderr warning if artifact_storage=repo but not in a git repo.
+#
+# Usage: $(gstack-artifact-dir)
+# Note: Skills use $GSTACK_PROJECT_DIR (set by gstack-slug eval). This bin is for
+# standalone scripts that need the path without running gstack-slug.
+set -euo pipefail
+
+if [ -n "${GSTACK_ARTIFACT_DIR:-}" ]; then
+  echo "$GSTACK_ARTIFACT_DIR"
+  exit 0
+fi
+
+_MODE=$(gstack-config get artifact_storage 2>/dev/null || echo "global")
+
+if [ "$_MODE" = "repo" ]; then
+  _ROOT=$(git rev-parse --show-toplevel 2>/dev/null || true)
+  if [ -n "$_ROOT" ]; then
+    mkdir -p "$_ROOT/.gstack/designs" 2>/dev/null || true
+    echo "$_ROOT/.gstack"
+    exit 0
+  fi
+  echo "WARNING: artifact_storage=repo but not in a git repo — using global storage" >&2
+fi
+
+eval "$(gstack-slug 2>/dev/null)" 2>/dev/null || true
+_BASE="${GSTACK_HOME:-$HOME/.gstack}/projects/${SLUG:-unknown}"
+mkdir -p "$_BASE" 2>/dev/null || true
+echo "$_BASE"

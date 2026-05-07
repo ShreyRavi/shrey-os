@@ -45,3 +45,16 @@ BRANCH=$(printf '%s' "${RAW_BRANCH:-}" | tr -cd 'a-zA-Z0-9._-')
 BRANCH="${BRANCH:-unknown}"
 echo "SLUG=$SLUG"
 echo "BRANCH=$BRANCH"
+
+# shrey-os: export GSTACK_PROJECT_DIR based on artifact_storage config
+_ARTIFACT_MODE=$(gstack-config get artifact_storage 2>/dev/null || echo "global")
+if [ "$_ARTIFACT_MODE" = "repo" ]; then
+  _GIT_ROOT=$(git rev-parse --show-toplevel 2>/dev/null)
+  if [ -n "$_GIT_ROOT" ]; then
+    echo "GSTACK_PROJECT_DIR=$_GIT_ROOT/.gstack"
+  else
+    echo "GSTACK_PROJECT_DIR=${GSTACK_HOME:-$HOME/.gstack}/projects/$SLUG"
+  fi
+else
+  echo "GSTACK_PROJECT_DIR=${GSTACK_HOME:-$HOME/.gstack}/projects/$SLUG"
+fi

@@ -27,9 +27,20 @@ done
 
 LEARNINGS_FILE="$GSTACK_HOME/projects/$SLUG/learnings.jsonl"
 
+# shrey-os: also scan repo-local .gstack/learnings.jsonl
+REPO_LEARNINGS_FILE=""
+_GIT_ROOT=$(git rev-parse --show-toplevel 2>/dev/null || true)
+if [ -n "$_GIT_ROOT" ] && [ -f "$_GIT_ROOT/.gstack/learnings.jsonl" ]; then
+  REPO_LEARNINGS_FILE="$_GIT_ROOT/.gstack/learnings.jsonl"
+fi
+
 # Collect all JSONL files to search
 FILES=()
 [ -f "$LEARNINGS_FILE" ] && FILES+=("$LEARNINGS_FILE")
+# Add repo-local learnings if distinct from global (avoids duplicate when artifact_storage=repo)
+if [ -n "$REPO_LEARNINGS_FILE" ] && [ "$REPO_LEARNINGS_FILE" != "$LEARNINGS_FILE" ]; then
+  FILES+=("$REPO_LEARNINGS_FILE")
+fi
 
 if [ "$CROSS_PROJECT" = true ]; then
   # Add other projects' learnings (max 5, sorted by mtime)
