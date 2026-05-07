@@ -124,6 +124,9 @@ case "${1:-}" in
     if [ -z "$VALUE" ]; then
       VALUE=$(lookup_default "$KEY")
     fi
+    if [ -z "$VALUE" ]; then
+      echo "Warning: unknown key '$KEY'" >&2
+    fi
     printf '%s' "$VALUE"
     ;;
   set)

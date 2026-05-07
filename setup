@@ -822,6 +822,10 @@ if [ "$INSTALL_CLAUDE" -eq 1 ]; then
     fi
     "$SOURCE_GSTACK_DIR/bin/gstack-patch-names" "$SOURCE_GSTACK_DIR" "$SKILL_PREFIX"
     link_claude_skill_dirs "$SOURCE_GSTACK_DIR" "$INSTALL_SKILLS_DIR"
+    # shrey-os: also link skills from skills/ subdirectory
+    if [ -d "$SOURCE_GSTACK_DIR/skills" ]; then
+      link_claude_skill_dirs "$SOURCE_GSTACK_DIR/skills" "$INSTALL_SKILLS_DIR"
+    fi
     GSTACK_RELINK="$SOURCE_GSTACK_DIR/bin/gstack-relink"
     if [ -x "$GSTACK_RELINK" ]; then
       GSTACK_SKILLS_DIR="$INSTALL_SKILLS_DIR" GSTACK_INSTALL_DIR="$SOURCE_GSTACK_DIR" "$GSTACK_RELINK" >/dev/null 2>&1 || true

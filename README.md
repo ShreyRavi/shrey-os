@@ -47,11 +47,14 @@ cd ~/.claude/skills/shrey-os && ./setup
 
 | Command | What it does |
 |---------|-------------|
-| `/skill-wizard` | Guided end-to-end skill creation: idea → tested SKILL.md in one session |
 | `/gtm-plan` | GTM strategy: audience → positioning → channels → launch sequence → metrics |
-| `/marketing-review` | coming soon |
-| `/1on1` | coming soon |
-| `/decision-framework` | coming soon |
+| `/marketing-review` | Marketing critique: copy, campaigns, or channel strategy — with prioritized findings |
+| `/hiring-decision` | Post-interview evaluation: strengths, concerns, culture fit → hire/no-hire memo |
+| `/pricing-strategy` | Pricing model design: value metric, buyer, competitive context → model recommendation |
+| `/board-update` | Board meeting prep: metrics, wins, risks, asks → narrative outline |
+| `/1on1` | 1:1 meeting prep: relationship state, goal, hard topics → agenda doc |
+| `/decision-framework` | Structured decision making: options, constraints, reversibility → decision memo |
+| `/skill-wizard` | Guided end-to-end skill creation: idea → tested SKILL.md in one session |
 
 ## Skills — inherited from gstack (all work unchanged)
 
